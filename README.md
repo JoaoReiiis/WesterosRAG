@@ -1,7 +1,7 @@
 # Westeros RAG
 
 RAG local para busca semântica e síntese de respostas sobre os livros de
-*As Crônicas de Gelo e Fogo*. O projeto usa Ollama para embeddings e geração,
+_As Crônicas de Gelo e Fogo_. O projeto usa Ollama para embeddings e geração,
 Qdrant como banco vetorial e BM25 como baseline de busca por palavras-chave.
 
 ## Pré-requisitos
@@ -21,7 +21,7 @@ ollama pull gemma4:e4b
 
 ## Pré-processamento
 
-Coloque um EPUB em `data/livros/`, configure o caminho e o título no início de
+Caso tenha os livros em EPUB, coloque um EPUB em `data/livros/`, configure o caminho e o título no início de
 `preprocess/extrair_capitulos.py` e execute o fluxo nesta ordem:
 
 ```bash
@@ -30,6 +30,17 @@ uv run python preprocess/extrair_capitulos.py
 uv run python preprocess/criar_chunks.py
 uv run python preprocess/marcar_personagens.py
 ```
+
+Do contrario basta apenas utilizar:
+
+```bash
+uv run python preprocess/baixar_personagens.py
+#uv run python preprocess/extrair_capitulos.py
+uv run python preprocess/criar_chunks.py
+uv run python preprocess/marcar_personagens.py
+```
+
+O repositorio já conta os textos extraidos.
 
 ### Extração dos capítulos
 
